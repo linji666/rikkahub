@@ -15,7 +15,7 @@ object ProactiveNotifier {
     fun ensureChannel(context: Context) {
         val manager = NotificationManagerCompat.from(context)
         val channel = NotificationChannelCompat
-            .Builder(PROACTIVE_NOTIFICATION_CHANNEL_ID, NotificationChannelCompat.IMPORTANCE_HIGH)
+            .Builder(PROACTIVE_NOTIFICATION_CHANNEL_ID, NotificationManagerCompat.IMPORTANCE_HIGH)
             .setName("主动消息")
             .setDescription("到点自己走过来找你")
             .build()
@@ -24,6 +24,7 @@ object ProactiveNotifier {
 
     fun notify(context: Context, title: String, body: String) {
         ensureChannel(context)
+        val manager = NotificationManagerCompat.from(context)
         val intent = Intent(context, RouteActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
