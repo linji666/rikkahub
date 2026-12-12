@@ -19,6 +19,9 @@ jobs:
         with:
           version: 10
       - uses: gradle/actions/setup-gradle@v4
+      - name: Install web-ui deps
+        run: pnpm install --frozen-lockfile
+        working-directory: web-ui
       - name: Build
         run: |
           chmod +x gradlew
